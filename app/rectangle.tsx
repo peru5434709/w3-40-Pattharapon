@@ -1,7 +1,7 @@
 import {View, Text, Button, StyleSheet, TextInput} from "react-native"
 import { useState } from "react"
 
-export default function Rectangle(){
+export default function Rectangle(){ 
 
     const [area, setArea] = useState(0)
     const [width, setWidth] = useState(0)
