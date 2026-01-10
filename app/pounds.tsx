@@ -1,29 +1,29 @@
-import {View, Text, Button, StyleSheet, TextInput} from "react-native"
+import { View, Text, Button, StyleSheet, TextInput } from "react-native"
 import { useState } from "react"
 import { FontAwesome6 } from "@expo/vector-icons"
 
-export default function Pounds(){ 
+export default function Pounds() {
 
     const [pounds, setPounds] = useState(0)
     const [kilogram, setKilogram] = useState(0)
-    function poundsCal(){
-        var result = kilogram * 0.4536
+    function poundsCal() {
+        let result = kilogram / 0.4536
         setPounds(result)
     }
-    return(
+    return (
         <View style={styles.box}>
             <Text style={styles.textTitle}>คำนวณกิโลกรัมเป็นปอนด์</Text>
-            
+
             <View style={styles.textanswer}>
                 <FontAwesome6 name="hand-point-right" color="white" />
-                <Text style={{color:"white"}}>{kilogram} กิโลกรัม เท่ากับ {pounds} ปอนด์</Text>
+                <Text style={{ color: "white" }}>{kilogram} กิโลกรัม เท่ากับ {pounds} ปอนด์</Text>
             </View>
 
-            <TextInput 
+            <TextInput
                 style={styles.textinput}
-                placeholder="กรอกกิโลกรัม" 
-                placeholderTextColor="red" 
-                value={kilogram.toString()} 
+                placeholder="กรอกกิโลกรัม"
+                placeholderTextColor="red"
+                value={kilogram.toString()}
                 onChangeText={(kg) => setKilogram(Number(kg))}
             />
 
@@ -33,27 +33,27 @@ export default function Pounds(){
 }
 
 const styles = StyleSheet.create({
-    box:{
+    box: {
         flex: 1,
-        backgroundColor:"#354363",
-        justifyContent:"center",
-        alignItems:"center",
+        backgroundColor: "#354363",
+        justifyContent: "center",
+        alignItems: "center",
         gap: 20
     },
-    textTitle:{
+    textTitle: {
         fontSize: 22,
-        fontWeight:"700",
-        color:"salmon"
+        fontWeight: "700",
+        color: "salmon"
     },
-    textinput:{
-        borderWidth:3,
-        borderColor:"skyblue",
-        width:"80%",
-        borderRadius:20
+    textinput: {
+        borderWidth: 3,
+        borderColor: "skyblue",
+        width: "80%",
+        borderRadius: 20
     },
-    textanswer:{
-        flexDirection:"row",
-        alignItems:"center",
-        gap:10
+    textanswer: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 10
     }
 })

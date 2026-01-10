@@ -1,12 +1,12 @@
-import {View, Text, Button, StyleSheet} from "react-native"
+import { View, Text, Button, StyleSheet, ImageBackground } from "react-native"
 import { useRouter } from "expo-router"
 import { SafeAreaView } from "react-native-safe-area-context"
 
-export default function App(){
-    
+export default function App() {
+
     const router = useRouter()
-    
-    return(
+
+    return (
         <View style={styles.box2}>
             <Text style={styles.textTitle}>HOME</Text>
             <Button title="ไปหน้าคำนวณพื้นที่สี่เหลี่ยม" onPress={() => router.navigate('/rectangle')} />
@@ -16,16 +16,19 @@ export default function App(){
 }
 
 const styles = StyleSheet.create({
-    textTitle:{
+    textTitle: {
         fontSize: 22,
-        fontWeight:"700",
-        color:"salmon"
+        fontWeight: "700",
+        color: "salmon"
     },
-    box2:{
+    box2: {
         flex: 1,
-        backgroundColor:"#345373",
-        justifyContent:"center",
-        alignItems:"center",
-        gap:20
+        backgroundColor: "#345373",
+        justifyContent: "center",
+        alignItems: "center",
+        gap: 20
+    },
+    background: {
+        flex: 1
     }
 })
